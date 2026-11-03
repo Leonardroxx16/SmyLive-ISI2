@@ -1,0 +1,11 @@
+/target/
+/runtime/
+/dist/
+*.log
+nbproject/private/
+/tools/jdbc/*.dll
+.env
+.env.*
+*.bak
+*.mdf
+*.ldf

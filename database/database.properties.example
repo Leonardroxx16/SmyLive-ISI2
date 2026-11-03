@@ -1,0 +1,1 @@
+jdbc.url=jdbc:sqlserver://127.0.0.1:1433;databaseName=SmyLive;integratedSecurity=true;encrypt=true;trustServerCertificate=true;loginTimeout=8;sendTimeAsDatetime=false

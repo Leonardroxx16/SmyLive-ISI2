@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<actions>
+  <action><actionName>run</actionName><goals><goal>package</goal><goal>org.codehaus.mojo:exec-maven-plugin:3.5.0:exec</goal></goals><properties><exec.executable>powershell.exe</exec.executable><exec.args>-NoProfile -File iniciar.ps1 -SinCompilar</exec.args><exec.async>true</exec.async><exec.asyncDestroyOnShutdown>false</exec.asyncDestroyOnShutdown><exec.outputFile>runtime/netbeans-run.log</exec.outputFile></properties></action>
+</actions>

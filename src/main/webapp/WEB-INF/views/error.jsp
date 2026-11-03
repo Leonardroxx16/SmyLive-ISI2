@@ -1,0 +1,3 @@
+<%@ page pageEncoding="UTF-8" %>
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>SMYLIVE · No se pudo completar la operación</title><link rel="stylesheet" href="<%=request.getContextPath()%>/assets/app.css"></head><body><main class="receipt"><a class="brand" href="<%=request.getContextPath()%>/">Smylive.</a><h1>No se pudo completar la operación.</h1><p>Vuelve al panel e intenta otra vez. El detalle técnico está en los registros de Tomcat.</p><a class="btn" href="<%=request.getContextPath()%>/app/dashboard">Volver al panel</a></main></body></html>

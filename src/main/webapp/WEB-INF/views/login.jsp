@@ -1,0 +1,8 @@
+<%@ page pageEncoding="UTF-8" %>
+<%@ include file="functions.jspf" %>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ingresar · SMYLIVE</title><link rel="stylesheet" href="<%=ctx%>/assets/app.css"></head><body class="login-page">
+<aside class="login-story"><a class="brand" href="<%=ctx%>/">Sm<span>y</span>live<span>.</span></a><div><p class="eyebrow">Sonrisas que conectan</p><h1>Cuidar sonrisas.<br><span>Conectar historias.</span></h1><p>El cuidado de tus pacientes comienza con una gestión cercana, clara y organizada.</p></div><small>SMYLIVE · Sistema de gestión de clínica dental</small></aside>
+<main class="login-form"><p class="eyebrow">Bienvenido a tu espacio</p><h1>Un nuevo día para sonreír.</h1><p class="description">Ingresa con tu cuenta para continuar.</p>
+<% if(request.getAttribute("error")!=null){%><div class="notice error" role="alert"><%=h(request.getAttribute("error"))%></div><%}%>
+<form method="post" action="<%=ctx%>/login"><%=hidden("csrf",token)%><%=field("Correo electrónico","correo","email","","required maxlength='160' autocomplete='username'")%><%=field("Contraseña","clave","password","","required maxlength='200' autocomplete='current-password'")%><button type="submit" class="btn">Ingresar al sistema →</button></form>
+<div class="demo-box"><strong>Acceso de demostración</strong><br>admin@smylive.local<br>Contraseña: <strong>SmyLive2026!</strong><br>Datos ficticios para la presentación académica.</div><a class="back-link" href="<%=ctx%>/">← Volver a la clínica</a></main><script src="<%=ctx%>/assets/app.js" defer></script></body></html>

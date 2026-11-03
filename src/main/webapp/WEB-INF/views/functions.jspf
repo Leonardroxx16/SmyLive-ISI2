@@ -1,0 +1,15 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" import="java.util.*,java.time.*,pe.edu.smylive.util.Web,pe.edu.smylive.model.UsuarioBean,pe.edu.smylive.controller.SeguridadFilter" %>
+<%!
+String h(Object o){return Web.h(o);}
+String money(Object o){return Web.dinero(o);}
+@SuppressWarnings("unchecked") List<Map<String,Object>> rows(jakarta.servlet.http.HttpServletRequest r,String key){Object v=r.getAttribute(key);return v==null?List.of():(List<Map<String,Object>>)v;}
+@SuppressWarnings("unchecked") Map<String,Object> row(jakarta.servlet.http.HttpServletRequest r,String key){Object v=r.getAttribute(key);return v==null?Map.of():(Map<String,Object>)v;}
+String badge(Object s){return "<span class='pill' data-state='"+h(s)+"'>"+h(s==null?"":s.toString().replace('_',' '))+"</span>";}
+String form(String ctx,String token,String module,String action){return "<form method='post' action='"+ctx+"/app/"+module+"'><input type='hidden' name='csrf' value='"+h(token)+"'><input type='hidden' name='accion' value='"+h(action)+"'>";}
+String hidden(String n,Object v){return "<input type='hidden' name='"+h(n)+"' value='"+h(v)+"'>";}
+String field(String label,String name,String type,Object value,String attrs){return "<label class='field'>"+h(label)+"<input name='"+h(name)+"' type='"+h(type)+"' value='"+h(value)+"' "+attrs+"></label>";}
+String area(String label,String name,int max){return "<label class='field full'>"+h(label)+"<textarea name='"+h(name)+"' maxlength='"+max+"' required></textarea></label>";}
+String options(List<Map<String,Object>> list,String key,String label,Object selected){StringBuilder b=new StringBuilder();for(var r:list)b.append("<option value='").append(h(r.get(key))).append("'").append(Objects.toString(r.get(key),"").equals(Objects.toString(selected,""))?" selected":"").append(">").append(h(r.get(label))).append("</option>");return b.toString();}
+String patientSelect(jakarta.servlet.http.HttpServletRequest r,Object selected){return "<label class='field'>Paciente<select name='paciente' required><option value=''>Seleccionar paciente</option>"+options(rows(r,"pacientes"),"id","nombre",selected)+"</select></label>";}
+%>
+<% String ctx=request.getContextPath();String token=Web.csrf(session);UsuarioBean usuario=(UsuarioBean)session.getAttribute("usuario"); %>
