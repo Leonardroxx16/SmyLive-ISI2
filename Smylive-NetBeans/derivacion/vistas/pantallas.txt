@@ -1,0 +1,302 @@
+# Grupo.marco | Vista | Estado opcional | Servlet principal | Título literal
+# F etiqueta | Bean.atributo | tipo | opciones o placeholder
+# T encabezados | Bean | colección | propiedades o - | filas de muestra opcionales
+# B botón | acción Java o @vista[#estado] | servlet alterno opcional | get opcional
+# X texto del prototipo; G odontograma; H subtítulo
+@1.1|registrarEvaluacionEspecialista||EvaluacionEspecialista|Registrar evaluación de especialista externo
+F Paciente|PacienteBean.idPaciente|number|María Torres Quispe
+B Buscar|buscarPacientePorDni|Paciente|get
+F Motivo de la evaluación|DerivacionBean.motivoDerivacion|textarea|Motivo indicado por la odontóloga
+B Elegir especialista|@consultarEspecialistas
+@1.2|consultarEspecialistas||Especialista|Catálogo de especialistas autorizados
+F Especialidad|EspecialistaBean.especialidad|select|Todas
+T Nombre;Especialidad;Clínica de procedencia;|EspecialistaBean|especialistas|nombres+apellidos;especialidad;institucionOrigen;!Seleccionar>registrarDerivacion|Especialista Ejemplo A;[—];; / Especialista Ejemplo B;[—];;
+@1.3|registrarDerivacion||Derivacion|Registrar derivación
+O Paciente|PacienteBean.nombres+apellidos|María Torres Quispe
+O Especialista|EspecialistaBean.nombres+apellidos|Especialista Ejemplo A
+O Motivo|DerivacionBean.motivoDerivacion|El que se registro en la pantalla 1
+O Teléfono y dirección|-|Datos de contacto omitidos
+I
+O N° de orden|DerivacionBean.codigoDerivacion|El que se genera al registrar
+B Continuar con el estudio radiográfico|@registrarEstudioRadiografico
+@1.4|registrarEstudioRadiografico||EstudioRadiografico|Registrar / adjuntar estudio radiográfico
+F Modalidad del estudio|-|radio|Digital (recibida por correo);Física (traída por el paciente)
+F Adjuntar archivo del estudio|EstudioRadiograficoBean.archivoDigital|file
+H Solo si la modalidad es física
+F Fecha de recepción|-|date
+F Centro de origen|-|text|Centro externo
+B Adjuntar estudio|doPost
+@1.5|adjuntarEstudioRadiografico||EstudioRadiografico|Adjuntar estudio radiográfico (odontóloga)
+O Orden N°|DerivacionBean.codigoDerivacion|[auto] · María Torres Quispe
+H Estudios asociados a la orden
+B +|@registrarEstudioRadiografico
+T ;;|EstudioRadiograficoBean|estudios|nombreArchivo;tipoEstudio;!Ver|estudio_ejemplo.jpg;Digital;
+X Visible para: odontóloga y especialista externo
+B Guardar estudios|doPost
+@1.6|registrarDerivacion|confirmacion|Derivacion|Confirmar y registrar derivación
+F |DerivacionBean.idPaciente|hidden
+F |DerivacionBean.idEspecialistaDestino|hidden
+F |DerivacionBean.motivoDerivacion|hidden
+O Paciente|PacienteBean.nombres+apellidos|María Torres Quispe
+O Especialista|EspecialistaBean.nombres+apellidos|Especialista Ejemplo A
+O Motivo|DerivacionBean.motivoDerivacion|[—]
+O Estudio radiográfico|-|1 adjunto
+X Datos de contacto: omitidos
+X ¿Confirmar el registro de la derivación?
+B Confirmar|doPost
+B Cancelar|@registrarDerivacion
+S Derivación registrada · Orden N° [auto]
+@2.1|consultarHorarios||ReservaTurno|Consultar disponibilidad de horarios
+F Especialista|ReservaTurnoBean.idPersonalMedico|select|[Odontóloga]
+F Procedimiento|DetallePlanTratamientoBean.idProcedimiento|select|[Seleccionar]
+F Fecha|ReservaTurnoBean.fechaTurno|date
+B Consultar disponibilidad|consultarHorariosDisponibles||get
+H Bloques disponibles
+K ReservaTurnoBean.idReserva|09:00;10:30;11:30;15:00
+B Registrar cita en este bloque|@agendarCita
+@2.2|agendarCita||Cita|Registrar cita dental
+O Bloque|CitaBean.fechaCita+horaCita|[fecha] · 10:30 · Odontóloga
+F Paciente|CitaBean.idPaciente|number|María Torres Quispe
+B Buscar|buscarPacientePorDni|Paciente|get
+F Tipo de cita|-|select|Seleccionar
+B Guardar cita|agendarCita
+S Cita registrada · Estado: Programada
+@2.3|confirmarCita||Cita|Confirmación y recordatorio de cita
+T Paciente;Hora;Estado|CitaBean|citas|@PacienteBean.nombres+apellidos;horaCita;estadoCita|María Torres;10:30 am;Confirmado / Jorge Peña;3:00 pm;Sin respuesta
+F Registrar respuesta del paciente|CitaBean.estadoCita|radio|Confirmó;Sin respuesta
+B Guardar respuesta|confirmarCita
+B Reenviar mensaje|enviarRecordatorio|Recordatorio
+@2.4|registrarAsistencia||Cita|Registrar asistencia o inasistencia
+O |CitaBean.fechaCita+horaCita|María Torres Quispe · [fecha] · 10:30
+F Asistencia|CitaBean.estadoCita|radio|Asistió;No asistió
+O Estado resultante|CitaBean.estadoCita|Atendida / No asistió
+B Reenviar pendientes|enviarRecordatorio|Recordatorio
+B Guardar asistencia|registrarAsistencia
+@2.5|reprogramarCita||Cita|Reprogramar o cancelar cita
+O Cita actual|CitaBean.fechaCita+horaCita|María Torres Quispe · [fecha] · 10:30
+F Nuevo bloque|CitaBean.idHorario|select|[Seleccionar bloque disponible]
+B Ver disponibilidad|@consultarHorarios
+B Reprogramar|reprogramarCita
+B Cancelar cita|cancelarCita
+@3.1|registrarOdontograma||Odontograma|Diagnosticar caso clínico y odontograma inicial
+O |PacienteBean.nombres+apellidos|María Torres Quispe
+F Diagnóstico clínico|PlanTratamientoBean.diagnosticoCasoClinico|textarea|[Diagnóstico registrado por la odontóloga]
+H Odontograma inicial
+G Arcada superior;Arcada inferior
+F Pieza|DetallePlanTratamientoBean.piezaDental|text|[seleccionada]
+F Condición o procedimiento previsto|OdontogramaBean.hallazgosDentales|text|[—]
+B Guardar diagnóstico|registrarOdontogramaInicial
+@3.2|registrarAceptacionPlan||PlanTratamiento|Decisión del plan y orden de adelanto
+O Paciente|PacienteBean.nombres+apellidos|María Torres Quispe
+O Total del plan|PlanTratamientoBean.costoTotal|S/ ---
+O Estado|PlanTratamientoBean.estadoPlan|Propuesto
+F Decisión del paciente|PlanTratamientoBean.estadoPlan|radio|Aceptado;Rechazado
+B Registrar decisión|registrarAceptacionPlan
+H Orden de pago por adelanto (solo si el plan requiere laboratorio o aditamentos)
+O Adelanto (50%)|OrdenPagoAdelantoBean.montoAdelanto|S/ ---
+B Generar orden de pago|generarOrdenAdelanto|OrdenPagoAdelanto
+@3.3|registrarPlanTratamiento||PlanTratamiento|Elaborar plan de tratamiento
+O |PacienteBean.nombres+apellidos|María Torres Quispe
+H Tratamientos del plan
+B +|+detallePlan
+E Pieza;Tratamiento;Cantidad|3|DetallePlanTratamientoBean.piezaDental:text:[Pieza];DetallePlanTratamientoBean.nombreProcedimiento:select:Curación,Extracción,Ortodoncia con brackets;-:number:1
+F Sesiones o controles previstos|DetallePlanTratamientoBean.numeroSesionesEstimadas|number|[—]
+F Observaciones|-|textarea|[—]
+H Solo para ortodoncia con brackets
+F Tipo de aparatología|-|select|[—]
+F Objetivos|-|text|[—]
+H Fases previstas
+T Fase;Descripción;Duración est.|-|-|-;-;-|Fase 1;[—];[—]
+F Requiere laboratorio o aditamentos especiales|PlanTratamientoBean.requiereLaboratorioAditamento|checkbox
+B Continuar al presupuesto|@consultarPresupuesto
+@3.4|registrarAvanceTratamiento||PlanTratamiento|Avance de sesión o control
+B +|+odontograma
+F Sesión o control N°|DetallePlanTratamientoBean.sesionesEjecutadas|number|[—]
+F Fecha|SesionClinicaBean.fechaSesion|date
+F Procedimientos realizados|SesionClinicaBean.procedimiento|textarea|[Registrados por la odontóloga]
+F Observaciones|-|textarea|[—]
+H Odontograma de evolución
+G
+F Última sesión: finalizar tratamiento|-|checkbox
+B Guardar avance|registrarAvanceTratamiento
+@3.5|consultarPresupuesto||Presupuesto|Presupuesto, laboratorio y registro en historia clínica
+T Pieza;Tratamiento;Cant.;Unitario;Total|DetallePlanTratamientoBean|detallesPlan|piezaDental;nombreProcedimiento;-;costoProcedimiento;-|[Pieza];Curación;1;S/ ---;S/ --- / [Pieza];Extracción;1;S/ ---;S/ --- / [Pieza];Ortodoncia con brackets;1;S/ ---;S/ ---
+O Total del plan|PresupuestoBean.costoTotalEstimado|S/ ---
+F Ajuste por caso|-|number|S/ ---
+H Orden de trabajo de laboratorio dental
+F Laboratorio|-|text
+F Trabajo o aditamento requerido|-|textarea|[—]
+B Registrar orden de laboratorio|-
+B Registrar plan en historia clínica|registrarPlanTratamiento|PlanTratamiento
+@3.6|registrarAvanceTratamiento|saldo|PlanTratamiento|Finalizar tratamiento y orden de saldo
+O |PacienteBean.nombres+apellidos|María Torres Quispe
+O Sesiones o controles registrados|DetallePlanTratamientoBean.sesionesEjecutadas|[N°]
+O Estado|PlanTratamientoBean.estadoPlan|En curso
+O Total del plan|PlanTratamientoBean.costoTotal|S/ ---
+O Adelanto pagado|-|S/ ---
+O Saldo pendiente|EstadoCuentaBean.saldoPendiente|S/ ---
+B Finalizar tratamiento y generar orden de saldo|cambiarEstadoPlan
+X Registra el cierre del plan en la historia clínica.
+@4.1|consultarSaldo||Pago|Estado de cuenta y saldo pendiente
+F Paciente|EstadoCuentaBean.idPaciente|number|María Torres Quispe
+B Buscar|doGet||get
+O Total tratamiento|EstadoCuentaBean.totalTratamiento|S/ 2,800
+O Pagado|EstadoCuentaBean.totalPagado|S/ 1,400
+O Saldo pendiente|EstadoCuentaBean.saldoPendiente|S/ 1,400
+H Órdenes de pago por cobrar
+T Orden;Concepto;Monto|OrdenPagoAdelantoBean|ordenesPago|codigoOrden;concepto;montoAdelanto|Orden 1;Adelanto;S/ 1,400
+X Pago atrasado: más de 5 días sin comunicación
+B Cobrar orden seleccionada|@registrarPago
+@4.2|registrarPago||Pago|Registrar pago de tratamiento
+O |OrdenPagoAdelantoBean.codigoOrden+concepto|Orden 1 Adelanto
+O Monto a cobrar|PagoBean.monto|S/ 1,400
+F Método de pago|PagoBean.metodoPago|select|Yape;Plin;Transferencia;Tarjeta POS
+B Registrar pago|doPost
+@4.3|emitirComprobante||Comprobante|Comprobante de pago electrónico
+F Tipo de comprobante|ComprobanteBean.tipo|radio|Factura electrónica (cliente con RUC);Boleta de venta electrónica (cliente con DNI)
+F RUC o DNI|-|text|77859612
+F Nombre o razón social|-|text|[—]
+O Monto|ComprobanteBean.total|S/ 1,400
+B Emitir comprobante|doPost
+@4.4|generarReporte||Pago|Cuadre de caja diario
+F Fecha|PagoBean.fechaPago|date
+F Sede|-|select|[—]
+T Método de pago;Total|PagoBean|totalesPorMetodo|metodoPago;monto|Yape / Plin;S/ --- // Transferencia;S/ --- // Tarjeta POS;S/ --- // Total del día;S/ ---
+B Cerrar caja|doPost
+@4.5|procesarPagoTarjeta||Pago|Pago con tarjeta POS
+O Monto|PagoBean.monto|S/ 1,400
+O Recargo por comisión bancaria|RecargoBean.porcentaje+montoRecargo|3% (S/ 42)
+O Total a cobrar|RecargoBean.totalConRecargo|S/ 1,442
+O Estado del POS|-|esperando respuesta
+B Enviar al POS|doPost
+S Pago rechazado por el POS. Reintente o elija otro método.
+B Reintentar|doPost
+B Elegir otro método|@registrarPago
+@5.1|consultarStock||Insumo|Reporte de stock crítico
+O Sede|InsumoBean.idSede|[—]
+T Insumo;Stock;Mínimo|InsumoBean|insumos|nombre;stockActual;stockMinimo|Insumo Ejemplo A;[n];[n] / Insumo Ejemplo B;[n];[n]
+X Insumos con stock en el nivel mínimo o por debajo
+B Registrar requerimiento|@registrarRequerimiento
+@5.2|registrarRecepcionInsumos||Recepcion|Recepción e ingreso al inventario
+O Orden N°|OrdenCompraBean.codigo|[auto] · Proveedor Ejemplo
+E Insumo;Pedido;Recibido|2|-:label:Insumo Ejemplo A,Insumo Ejemplo B;-:output:[—];RecepcionBean.cantidadRecibida:number:[—]
+B Ingresar al inventario|doPost
+S Stock actualizado
+@5.3|registrarRequerimiento||Insumo|Requerimiento de reabastecimiento
+H Insumos a reabastecer
+B +|+detallePlan
+E ;Insumo;Cantidad|2|-:remove:X;RequerimientoBean.idInsumo:select:Insumo Ejemplo A,Insumo Ejemplo B;RequerimientoBean.cantidadSolicitada:number:[—]
+B Registrar requerimiento|doPost
+@5.4|devolverInsumosDefectuosos||Insumo|Devolución de insumos defectuosos
+O Orden N°|OrdenCompraBean.codigo|[auto] · Proveedor Ejemplo
+F Insumo|DevolucionBean.idInsumo|select|[Seleccionar]
+F Cantidad defectuosa|DevolucionBean.cantidad|number|[—]
+B Registrar devolución|doPost
+X El sistema descuenta lo devuelto del ingreso.
+@5.5|generarOrdenCompra||OrdenCompra|Orden de compra a proveedor
+F Proveedor (catálogo de autorizados)|OrdenCompraBean.idProveedor|select|[Proveedor Ejemplo]
+T Insumo;Cantidad|RequerimientoBean|requerimientos|@InsumoBean.nombre;cantidadSolicitada|Insumo Ejemplo A;[—] / Insumo Ejemplo B;[—]
+O Envío de la orden|-|[medio por definir]
+B Generar y enviar orden|doPost
+@5.6|registrarComprobantePago||Recepcion|Comprobante de pago a proveedor
+O |OrdenCompraBean.codigo|Proveedor Ejemplo · Orden N° [auto]
+F N° de comprobante|ComprobantePagoBean.numero|text|[—]
+F Monto|ComprobantePagoBean.monto|decimal|S/ ---
+B Registrar comprobante de pago|doPost
+@6.1|consultarHistoriaClinica||HistoriaClinica|Buscar / Consultar historia clínica
+F Nombre o documento del paciente|-|text|Torres
+B Buscar|doGet||get
+H Coincidencias
+T ;|HistoriaClinicaBean|historias|nombrePaciente;estado|María Torres Quispe;Historia activa / [Paciente sin historia];Aperturar historia
+B Aperturar historia|@aperturarHistoriaClinica
+B Abrir historia clínica|@mostrarHistoriaClinica
+@6.2|registrarSesionClinica||SesionClinica|Registrar evolución clínica y odontograma
+O |PacienteBean.nombres+apellidos|María Torres Quispe
+O |SesionClinicaBean.fechaSesion|[fecha]
+F Nota de evolución|SesionClinicaBean.evolucionClinica|textarea|[Registrada por la odontóloga]
+H Odontograma de la sesión
+G
+B Continuar: adjuntar estudio|@adjuntarEstudioRadiografico#historia
+@6.3|mostrarHistoriaClinica||HistoriaClinica|Historia clínica del paciente
+O |HistoriaClinicaBean.nombrePaciente|María Torres Quispe
+N Filiación;Antecedentes;Planes;Notas;Estudios;Odontograma
+T ;|-|-|-;-|[fecha];Nota de evolución / [fecha];Plan de tratamiento (Propuesto) / [fecha];Estudio adjunto
+B Registrar evolución clínica|@registrarSesionClinica
+B Imprimir ficha|!print
+@6.4|adjuntarEstudioRadiografico|historia|HistoriaClinica|Adjuntar estudio y guardar
+F Modalidad del estudio|-|radio|Digital;Física (traída por el paciente)
+F Adjuntar estudio radiográfico o diagnóstico|EstudioRadiograficoBean.nombreArchivo|file
+X ¿Guardar los cambios en la historia clínica?
+B Confirmar|doPost
+B Cancelar|@mostrarHistoriaClinica
+S Historia clínica actualizada
+@6.5|aperturarHistoriaClinica||HistoriaClinica|Aperturar historia clínica digital
+F Nombres y apellidos|HistoriaClinicaBean.nombrePaciente|text|[—]
+F Documento de identidad|HistoriaClinicaBean.dniPaciente|text|[—]
+F Contacto (teléfono y dirección)|-|text|[—]
+F Antecedentes médicos|-|textarea|[—]
+B Crear historia clínica|doPost
+@7.1|consultarDisponibilidad||Horario|Calendario de disponibilidad clínica
+F Especialista|HorarioBean.idProfesional|select|[Especialista]
+F Procedimiento|DetallePlanTratamientoBean.idProcedimiento|select|[Procedimiento]
+T ;Lun;Mar;Mié;Jue;Vie|-|-|-;-;-;-;-;-|09:00;Libre;Ocupado;Libre;Libre;Libre / 10:30;Libre;Libre;Selecc.;Ocupado;Libre / 12:00;Ocupado;Libre;Libre;Bloqueado;Libre / 15:00;Libre;Libre;Ocupado;Libre;Libre
+B Registrar agendamiento en el bloque|@registrarCita
+@7.2|registrarCita||Cita|Registrar agendamiento de cita clínica
+O Bloque|CitaBean.fechaCita+horaCita|Miércoles · 10:30
+F Paciente|CitaBean.idPaciente|number|María Torres Quispe
+B Buscar|buscarPacientePorDni|Paciente|get
+F Procedimiento|DetallePlanTratamientoBean.idProcedimiento|select|[Seleccionar]
+F Odontóloga responsable|CitaBean.idProfesional|select|[Odontóloga]
+B Registrar agendamiento|@registrarCita#confirmacion
+@7.3|gestionarDisponibilidadSemanal|externo|Horario|Agenda del especialista externo
+F Especialista externo [catálogo]|EspecialistaBean.idPersonalMedico|select|[Seleccionar]
+F Fecha y hora coordinadas|HorarioBean.fecha|date
+F |HorarioBean.horaInicio|time
+X La disponibilidad se coordina caso por caso
+B Registrar agenda del especialista|doPost
+@7.4|registrarCita|confirmacion|Cita|Confirmación del agendamiento
+F |CitaBean.idPaciente|hidden
+F |CitaBean.idProfesional|hidden
+F |DetallePlanTratamientoBean.idProcedimiento|hidden
+O Paciente|PacienteBean.nombres+apellidos|María Torres Quispe
+O Fecha y hora|CitaBean.fechaCita+horaCita|Miércoles · 10:30
+O Odontóloga|ProfesionalBean.nombres|[Odontóloga]
+O Procedimiento|DetallePlanTratamientoBean.nombreProcedimiento|[—]
+X ¿Confirmar el agendamiento?
+B Confirmar|agendarCita
+B Cancelar|@consultarDisponibilidad
+S Cita agendada · Confirmación de cita emitida
+@7.5|mostrarHorariosAlternativos||Horario|Cruce de horarios detectado
+X El bloque seleccionado se cruza con otra cita.
+H Bloques alternativos sugeridos
+K HorarioBean.idHorario|Mié 11:30;Vie 09:00;Vie 10:30
+B Usar bloque sugerido|@registrarCita
+B Volver al calendario|@consultarDisponibilidad
+@8.1|gestionarDisponibilidadSemanal||Horario|Programar agenda de atención
+F Profesional|horarios.HorarioBean.idProfesional|select|[Odontóloga]
+E Día;Inicio;Fin;Activo|4|-:label:Lunes,Martes,Miércoles,Jueves;horarios.HorarioBean.horaInicio:time:;horarios.HorarioBean.horaFin:time:;ProfesionalBean.activo:checkbox:
+B Guardar disponibilidad|programarAgenda
+@8.2|modificarHorario|confirmacion|Horario|Verificación de citas y confirmación
+F |BloqueoHorarioBean.motivo|hidden
+F |horarios.HorarioBean.horaInicio|hidden
+F |horarios.HorarioBean.horaFin|hidden
+H Citas ya agendadas en el bloque
+T Paciente;Hora|CitaBean|citasAfectadas|@PacienteBean.nombres+apellidos;horaCita|María Torres;10:30 / Jorge Peña;11:30
+X 2 citas afectadas: se notificará a recepción y a los pacientes.
+B Aplicar cambio y notificar|modificarHorario
+B Cancelar|@modificarHorario
+@8.3|gestionarDisponibilidadSemanal|matriz|Horario|Matriz general de turnos de la clínica
+T ;Lun;Mar;Mié;Jue;Vie|-|-|-;-;-;-;-;-|09:00;Odont.;Odont.;Odont.;—;Odont. / 10:30;Odont.;Odont.;Odont.;—;Odont. / 12:00;Odont.;—;Odont.;—;—
+X Odont. = turno de la odontóloga · — = sin atención
+B Modificar o bloquear turnos|@modificarHorario
+@8.4|reprogramarCitas||Reprogramacion|Reprogramación masiva de citas
+E Paciente;Cita original;Nuevo bloque;Aviso|2|-:label:María Torres,Jorge Peña;-:label:Mié 10:30,Mié 11:30;ReprogramacionBean.idHorarioDestino:select:[Seleccionar];-:label:Pendiente
+X El aviso al paciente se envía por WhatsApp al reprogramar.
+B Reprogramar y notificar|confirmarReprogramacionMasiva
+@8.5|modificarHorario||Horario|Modificar o bloquear turno
+O Turno seleccionado|horarios.HorarioBean.fecha+horaInicio+horaFin|Miércoles · 10:30 – 12:00
+F |-|radio|Modificar turno;Bloquear turno
+F Motivo|BloqueoHorarioBean.motivo|select|Emergencia;Permiso
+F Nuevo horario (si modifica)|horarios.HorarioBean.horaInicio|time
+F |horarios.HorarioBean.horaFin|time
+B Verificar citas del bloque|@modificarHorario#confirmacion

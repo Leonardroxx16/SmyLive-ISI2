@@ -1,0 +1,32 @@
+<%@ page import="java.util.List,java.time.ZoneOffset,java.time.LocalDateTime,java.util.Date" %>
+<%!
+    private static String seguro(Object valor) {
+        if (valor == null) return "";
+        return valor.toString().replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+            .replace("\"", "&quot;").replace("'", "&#39;");
+    }
+
+    private static String valorInput(Object valor, String tipo) {
+        if ("date".equals(tipo) && valor instanceof Date) {
+            Date fecha = (Date) valor;
+            return LocalDateTime.ofInstant(java.time.Instant.ofEpochMilli(fecha.getTime()), ZoneOffset.UTC)
+                .toLocalDate().toString();
+        }
+        return seguro(valor);
+    }
+
+    private static String mostrar(String alternativa, Object... valores) {
+        String texto = java.util.Arrays.stream(valores)
+            .filter(java.util.Objects::nonNull).map(Object::toString)
+            .filter(s -> !s.isBlank()).collect(java.util.stream.Collectors.joining(" "));
+        return seguro(texto.isBlank() ? alternativa : texto);
+    }
+
+    private static <T> T dato(Object objeto, Class<T> tipo) {
+        return tipo.isInstance(objeto) ? tipo.cast(objeto) : null;
+    }
+
+    private static Object asociado(Object tabla, Object id) {
+        return tabla instanceof java.util.Map<?, ?> ? ((java.util.Map<?, ?>) tabla).get(id) : null;
+    }
+%>

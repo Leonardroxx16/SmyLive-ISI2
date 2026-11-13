@@ -1,0 +1,50 @@
+<%@ page pageEncoding="UTF-8" %>
+<section class="portal-dashboard">
+    <header class="portal-hero">
+        <div>
+            <p class="portal-kicker">Smylive · Gestión odontológica</p>
+            <h1>Resumen clínico</h1>
+            <p>Revisa la agenda, la atención y las tareas de tu clínica.</p>
+        </div>
+        <div class="portal-hero-date">
+            <%= iconoPortal("calendar") %>
+            <time datetime="<%= java.time.LocalDate.now(java.time.ZoneId.of("America/Lima")) %>"><%=
+                java.time.LocalDate.now(java.time.ZoneId.of("America/Lima"))
+                    .format(java.time.format.DateTimeFormatter.ofPattern("d 'de' MMMM, yyyy", java.util.Locale.forLanguageTag("es-PE")))
+            %></time>
+        </div>
+    </header>
+    <section class="portal-overview" aria-labelledby="portal-kpi-heading">
+        <div class="portal-section-title">
+            <h2 id="portal-kpi-heading">Indicadores del día</h2>
+            <span class="portal-demo">Datos de demostración</span>
+        </div>
+        <div class="portal-kpis">
+            <a class="portal-kpi" href="<%= contextoPortal + vistaPortal("7.1")[4] %>">
+                <div><span>Citas del día</span><span class="portal-tile-icon"><%= iconoPortal("calendar") %></span></div>
+                <strong>12</strong><small>8 confirmadas en &lt;24 h</small>
+            </a>
+            <a class="portal-kpi" href="<%= contextoPortal + vistaPortal("2.3")[4] %>">
+                <div><span>Recordatorios enviados</span><span class="portal-tile-icon"><%= iconoPortal("bell") %></span></div>
+                <strong>9</strong><small>3 citas por confirmar</small>
+            </a>
+            <a class="portal-kpi" href="<%= contextoPortal + vistaPortal("4.1")[4] %>">
+                <div><span>Pagos al día</span><span class="portal-tile-icon"><%= iconoPortal("wallet") %></span></div>
+                <strong>18</strong><small>3 pagos atrasados</small>
+            </a>
+            <a class="portal-kpi" href="<%= contextoPortal + vistaPortal("5.1")[4] %>">
+                <div><span>Alertas de stock crítico</span><span class="portal-tile-icon"><%= iconoPortal("box") %></span></div>
+                <strong>2</strong><small>Insumos por reponer</small>
+            </a>
+        </div>
+    </section>
+    <section class="portal-overview" aria-labelledby="portal-accesos-heading">
+        <div class="portal-section-title"><h2 id="portal-accesos-heading">Accesos rápidos</h2></div>
+        <div class="portal-quick">
+            <a class="gummy-cta-btn" href="<%= contextoPortal + vistaPortal("7.2")[4] %>"><%= iconoPortal("plus") %><span>Nueva Cita</span><%= iconoPortal("arrow") %></a>
+            <a class="gummy-cta-btn" href="<%= contextoPortal + vistaPortal("6.1")[4] %>"><%= iconoPortal("search") %><span>Buscar Historia Clínica</span><%= iconoPortal("arrow") %></a>
+            <a class="gummy-cta-btn" href="<%= contextoPortal + vistaPortal("3.1")[4] %>"><%= iconoPortal("clipboard") %><span>Aperturar Atención / Odontograma</span><%= iconoPortal("arrow") %></a>
+            <a class="gummy-cta-btn" href="<%= contextoPortal + vistaPortal("4.5")[4] %>"><%= iconoPortal("wallet") %><span>Registrar Pago / POS</span><%= iconoPortal("arrow") %></a>
+        </div>
+    </section>
+</section>

@@ -4,6 +4,10 @@ Aplicación web académica de gestión de clínica dental, basada en el modelo S
 
 ![Vista general de la aplicación](docs/capturas/panel-vista.png)
 
+## Portal clínico · Fase 4
+
+[Smylive-NetBeans](Smylive-NetBeans/) contiene la landing interactiva, el resumen clínico, el sidebar por módulos y el Inspector con los 43 estados de los prototipos. Para probar esta versión, abre la subcarpeta en NetBeans y sigue su [guía de ejecución](Smylive-NetBeans/README.md). Los indicadores y la búsqueda del portal usan datos de demostración.
+
 ## Ejecutar en Windows
 
 Necesitas Windows de 64 bits, JDK 17 o posterior, Tomcat 10.1, SQL Server con TCP habilitado en loopback y `sqlcmd`. Para compilar, usa Maven desde NetBeans o agrega `mvn` al `PATH`.

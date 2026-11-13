@@ -1,0 +1,9 @@
+/target/
+/nbproject/private/
+/.idea/
+/nbactions-*.xml
+__pycache__/
+*.pyc
+*.log
+.env
+.env.*

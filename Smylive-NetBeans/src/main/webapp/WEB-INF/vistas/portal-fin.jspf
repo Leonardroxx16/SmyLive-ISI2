@@ -1,0 +1,32 @@
+<%@ page pageEncoding="UTF-8" %>
+        </main>
+    </div>
+</div>
+<dialog class="portal-dialog" id="portal-inspector" aria-labelledby="portal-inspector-title">
+    <header>
+        <div><h2 id="portal-inspector-title">Mapa de prototipos</h2><p><%= VISTAS_PORTAL.length %> pantallas del modelo</p></div>
+        <form method="dialog"><button class="portal-icon" aria-label="Cerrar Inspector" autofocus>✕</button></form>
+    </header>
+    <div class="portal-inspector-content">
+        <% for (String[] modulo : MODULOS_PORTAL) {
+            if ("inicio".equals(modulo[0])) continue; %>
+            <details>
+                <summary><%= iconoPortal(modulo[2]) %><span><%= modulo[1] %></span></summary>
+                <% for (String[] vista : VISTAS_PORTAL) {
+                    if (!modulo[0].equals(vista[1])) continue; %>
+                    <a href="<%= contextoPortal + vista[4] %>"><%= vista[3] %></a>
+                <% } %>
+            </details>
+        <% } %>
+    </div>
+</dialog>
+<dialog class="portal-dialog portal-dialog-small" id="portal-notificaciones" aria-labelledby="portal-notificaciones-title">
+    <header>
+        <div><h2 id="portal-notificaciones-title">Notificaciones</h2><p>Vista de demostración</p></div>
+        <form method="dialog"><button class="portal-icon" aria-label="Cerrar notificaciones" autofocus>✕</button></form>
+    </header>
+    <div class="portal-notification-list">
+        <a href="<%= contextoPortal + vistaPortal("2.3")[4] %>"><%= iconoPortal("calendar") %> Revisar confirmaciones de cita</a>
+        <a href="<%= contextoPortal + vistaPortal("5.1")[4] %>"><%= iconoPortal("box") %> Revisar stock crítico</a>
+    </div>
+</dialog>

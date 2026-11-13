@@ -1,0 +1,44 @@
+# servlet	pantalla	accion	metodo	campos	destino
+PacienteServlet	registrarEvaluacionEspecialista	buscarPacientePorDni	GET	PacienteBean:idPaciente:int:number,DerivacionBean:motivoDerivacion:String:textarea	
+EvaluacionEspecialistaServlet	registrarEvaluacionEspecialista	doPost	POST	PacienteBean:idPaciente:int:number,DerivacionBean:motivoDerivacion:String:textarea	consultarEspecialistas
+EstudioRadiograficoServlet	registrarEstudioRadiografico	doPost	POST	EstudioRadiograficoBean:archivoDigital:String:file	
+EstudioRadiograficoServlet	adjuntarEstudioRadiografico	doPost	POST		
+DerivacionServlet	registrarDerivacion~confirmacion	doPost	POST	DerivacionBean:idPaciente:int:hidden,DerivacionBean:idEspecialistaDestino:int:hidden,DerivacionBean:motivoDerivacion:String:hidden	
+ReservaTurnoServlet	consultarHorarios	consultarHorariosDisponibles	GET	ReservaTurnoBean:idPersonalMedico:int:select,DetallePlanTratamientoBean:idProcedimiento:int:select,ReservaTurnoBean:fechaTurno:Date:date,ReservaTurnoBean:idReserva:int:radio	
+PacienteServlet	agendarCita	buscarPacientePorDni	GET	CitaBean:idPaciente:int:number	
+CitaServlet	agendarCita	agendarCita	POST	CitaBean:idPaciente:int:number	
+CitaServlet	confirmarCita	confirmarCita	POST	CitaBean:estadoCita:String:radio	
+RecordatorioServlet	confirmarCita	enviarRecordatorio	POST	CitaBean:estadoCita:String:radio	
+RecordatorioServlet	registrarAsistencia	enviarRecordatorio	POST	CitaBean:estadoCita:String:radio	
+CitaServlet	registrarAsistencia	registrarAsistencia	POST	CitaBean:estadoCita:String:radio	
+CitaServlet	reprogramarCita	reprogramarCita	POST	CitaBean:idHorario:int:select	
+CitaServlet	reprogramarCita	cancelarCita	POST	CitaBean:idHorario:int:select	
+OdontogramaServlet	registrarOdontograma	registrarOdontogramaInicial	POST	PlanTratamientoBean:diagnosticoCasoClinico:String:textarea,DetallePlanTratamientoBean:piezaDental:String:text,OdontogramaBean:hallazgosDentales:String:text	
+PlanTratamientoServlet	registrarAceptacionPlan	registrarAceptacionPlan	POST	PlanTratamientoBean:estadoPlan:String:radio	
+OrdenPagoAdelantoServlet	registrarAceptacionPlan	generarOrdenAdelanto	POST	PlanTratamientoBean:estadoPlan:String:radio	
+PlanTratamientoServlet	registrarPlanTratamiento	registrarPlanTratamiento	POST	DetallePlanTratamientoBean:piezaDental:String:text,DetallePlanTratamientoBean:nombreProcedimiento:String:select,DetallePlanTratamientoBean:numeroSesionesEstimadas:int:number,PlanTratamientoBean:requiereLaboratorioAditamento:boolean:checkbox	consultarPresupuesto
+PlanTratamientoServlet	registrarAvanceTratamiento	registrarAvanceTratamiento	POST	DetallePlanTratamientoBean:sesionesEjecutadas:int:number,SesionClinicaBean:fechaSesion:Date:date,SesionClinicaBean:procedimiento:String:textarea,SesionClinicaBean:piezaDental:String:hidden	
+PlanTratamientoServlet	consultarPresupuesto	registrarPlanTratamiento	POST		
+PlanTratamientoServlet	registrarAvanceTratamiento~saldo	cambiarEstadoPlan	POST		
+PagoServlet	consultarSaldo	doGet	GET	EstadoCuentaBean:idPaciente:int:number	
+PagoServlet	registrarPago	doPost	POST	PagoBean:metodoPago:String:select	
+ComprobanteServlet	emitirComprobante	doPost	POST	ComprobanteBean:tipo:String:radio	
+PagoServlet	generarReporte	doPost	POST	PagoBean:fechaPago:Date:date	
+PagoServlet	procesarPagoTarjeta	doPost	POST		
+RecepcionServlet	registrarRecepcionInsumos	doPost	POST	RecepcionBean:cantidadRecibida:int:number	
+InsumoServlet	registrarRequerimiento	doPost	POST	RequerimientoBean:idInsumo:int:select,RequerimientoBean:cantidadSolicitada:int:number	
+InsumoServlet	devolverInsumosDefectuosos	doPost	POST	DevolucionBean:idInsumo:int:select,DevolucionBean:cantidad:int:number	
+OrdenCompraServlet	generarOrdenCompra	doPost	POST	OrdenCompraBean:idProveedor:int:select	
+RecepcionServlet	registrarComprobantePago	doPost	POST	ComprobantePagoBean:numero:String:text,ComprobantePagoBean:monto:double:decimal	
+HistoriaClinicaServlet	consultarHistoriaClinica	doGet	GET		
+SesionClinicaServlet	registrarSesionClinica	doPost	POST	SesionClinicaBean:evolucionClinica:String:textarea,SesionClinicaBean:piezaDental:String:hidden	adjuntarEstudioRadiografico~historia
+HistoriaClinicaServlet	adjuntarEstudioRadiografico~historia	doPost	POST	EstudioRadiograficoBean:nombreArchivo:String:file	
+HistoriaClinicaServlet	aperturarHistoriaClinica	doPost	POST	HistoriaClinicaBean:nombrePaciente:String:text,HistoriaClinicaBean:dniPaciente:String:text	
+PacienteServlet	registrarCita	buscarPacientePorDni	GET	CitaBean:idPaciente:int:number,DetallePlanTratamientoBean:idProcedimiento:int:select,CitaBean:idProfesional:int:select	
+CitaServlet	registrarCita	agendarCita	POST	CitaBean:idPaciente:int:number,DetallePlanTratamientoBean:idProcedimiento:int:select,CitaBean:idProfesional:int:select	registrarCita~confirmacion
+HorarioServlet	gestionarDisponibilidadSemanal~externo	doPost	POST	EspecialistaBean:idPersonalMedico:int:select,HorarioBean:fecha:Date:date,HorarioBean:horaInicio:String:time	
+CitaServlet	registrarCita~confirmacion	agendarCita	POST	CitaBean:idPaciente:int:hidden,CitaBean:idProfesional:int:hidden,DetallePlanTratamientoBean:idProcedimiento:int:hidden	
+HorarioServlet	gestionarDisponibilidadSemanal	programarAgenda	POST	horarios.HorarioBean:idProfesional:int:select,horarios.HorarioBean:horaInicio:Time:time,horarios.HorarioBean:horaFin:Time:time,ProfesionalBean:activo:boolean:checkbox	
+HorarioServlet	modificarHorario~confirmacion	modificarHorario	POST	BloqueoHorarioBean:motivo:String:hidden,horarios.HorarioBean:horaInicio:Time:hidden,horarios.HorarioBean:horaFin:Time:hidden	
+ReprogramacionServlet	reprogramarCitas	confirmarReprogramacionMasiva	POST	ReprogramacionBean:idHorarioDestino:int:select	
+HorarioServlet	modificarHorario	modificarHorario	POST	BloqueoHorarioBean:motivo:String:select,horarios.HorarioBean:horaInicio:Time:time,horarios.HorarioBean:horaFin:Time:time	modificarHorario~confirmacion
